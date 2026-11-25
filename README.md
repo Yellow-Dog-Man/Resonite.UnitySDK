@@ -45,13 +45,16 @@ You can:
 Video tutorial: https://www.youtube.com/watch?v=NuCjTnjosM0
 
 ### Installing the SDK
-1) Open Unity Editor with your project 
-2) Open Package Manager tab (Window -> Package Manager)
-3) Click the + button to add new Package
-4) Select Add package from git URL...
-5) Copy & paste this: `https://github.com/Yellow-Dog-Man/Resonite.UnitySDK.git?path=/Packages/ResoniteSDK#upm` and click Add
+1) Make sure Git is installed on your system: https://git-scm.com/
+2) Open Unity Editor with your project 
+3) Open Package Manager tab (Window -> Package Manager)
+4) Click the + button to add new Package
+5) Select Add package from git URL...
+6) Copy & paste this: `https://github.com/Yellow-Dog-Man/Resonite.UnitySDK.git?path=/Packages/ResoniteSDK#upm` and click Add
 
 You're done! The SDK should be installed in your project. You can also update it to latest version in the Package Manager
+
+If you need more information, you can learn how to install packages from a Git URL in Unity's documentation here: https://docs.unity3d.com/2022.3/Documentation/Manual/upm-ui-giturl.html
 
 ### Using the SDK
 1) Go to Resonite SDK in Unity Editor -> Open Resonite SDK Manager to open Resonite SDK window
