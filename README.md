@@ -4,9 +4,9 @@ Resonite SDK for the Unity Editor. This will allow sending content from Unity Ed
 > # Beta warning
 > The Resonite SDK for Unity Editor is currently in beta state! This means it's not 100 % ready for full use - if you're looking to just convert your content hassle-free, please give it a little bit more time.
 > 
-> However if you want to start playing with it and don't mind messing with the jank, you're now free to do so!
+> However if you want to start playing with it and don't mind messing with the jank, you're now free to do so! We need your feedback!
 >
-> We'd also love your help if you want to help us to polish it, whether it's by reporting issues or contributing improvements.
+> **We'd also love your help if you want to help us to polish it, whether it's by reporting issues or contributing improvements.**
 >
 > We are now accepting issues & PR's to help improve it!
 > 
