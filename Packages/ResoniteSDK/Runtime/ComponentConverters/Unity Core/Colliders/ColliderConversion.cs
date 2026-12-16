@@ -17,7 +17,9 @@ namespace ResoniteSDK {
             else
             {
                 resonite.Type = ColliderType.Static;
-                resonite.CharacterCollider = true;
+
+                // A character collider on an avatar would push the user around
+                resonite.CharacterCollider = unity.GetComponentInParent<ResoniteBipedAvatarDescriptor>(true) == null;
             }
         }
     }
