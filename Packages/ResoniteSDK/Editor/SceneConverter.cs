@@ -322,6 +322,10 @@ namespace ResoniteSDK.Editor {
             // We still want to run the rest of the function, because there can be any asset conversions scheduled
             if (messages.Count > 0)
             {
+                var updateMessages = messages.Where(message => message is UpdateSlot || message is UpdateComponent)
+                    .ToDictionary(message => message.MessageID);
+                var missingUpdates = new List<DataModelOperation>();
+
                 Task.Run(async () =>
                 {
                     // For debugging purposes
@@ -342,12 +346,61 @@ namespace ResoniteSDK.Editor {
                     }
 
                     foreach (var subResponse in response.Responses)
-                        if (!subResponse.Success)
-                            Debug.LogError($"Operation failed for {subResponse.SourceMessageID}: {subResponse.ErrorInfo}");
+                    {
+                        if (subResponse.Success)
+                            continue;
+
+                        Debug.LogError($"Operation failed for {subResponse.SourceMessageID}: {subResponse.ErrorInfo}");
+
+                        if (updateMessages.TryGetValue(subResponse.SourceMessageID, out var update)
+                            && subResponse.ErrorInfo != null && subResponse.ErrorInfo.Contains("not found"))
+                            missingUpdates.Add(update);
+                    }
                 }).Wait();
+
+                HandleMissingSentObjects(missingUpdates);
             }
 
             _assetConverter.ProcessConversions(Link);
+        }
+
+        void HandleMissingSentObjects(List<DataModelOperation> missingUpdates)
+        {
+            if (missingUpdates.Count == 0)
+                return;
+
+            switch (_window.WhenSentObjectDeletedInResonite)
+            {
+                case ResoniteLinkWindow.WhenDeletedInResonite.Resend:
+                    IsCorrupted = true;
+                    break;
+
+                case ResoniteLinkWindow.WhenDeletedInResonite.DeleteInUnity:
+                    DeleteSlotsInUnity(missingUpdates.OfType<UpdateSlot>().Select(update => update.Data.ID));
+                    break;
+            }
+        }
+
+        void DeleteSlotsInUnity(IEnumerable<string> missingSlotIds)
+        {
+            var missing = new HashSet<string>(missingSlotIds);
+            var roots = _transformMap.Where(pair => pair.Key != null && missing.Contains(pair.Value.ID))
+                .Select(pair => pair.Key).ToList();
+
+            foreach (var root in roots)
+            {
+                // Already destroyed with its parent
+                if (root == null)
+                    continue;
+
+                foreach (var transform in root.GetComponentsInChildren<Transform>(true))
+                {
+                    _transformMap.Remove(transform);
+                    _existingSlots.Remove(transform);
+                }
+
+                UnityEditor.Undo.DestroyObjectImmediate(root.gameObject);
+            }
         }
 
         void ProcessRemovals(List<DataModelOperation> messages)
