@@ -617,6 +617,13 @@ namespace ResoniteSDK.Editor {
 
         void ObjectChangeEvents_changesPublished(ref ObjectChangeEventStream stream)
         {
+            if (Link == null || !Link.IsConnected)
+            {
+                Debug.LogWarning("The connection to Resonite was lost, stopping realtime mode");
+                StopRealtimeMode();
+                return;
+            }
+
             _assetConverter.BeginConversion();
 
             var processedTransforms = new HashSet<Transform>();
