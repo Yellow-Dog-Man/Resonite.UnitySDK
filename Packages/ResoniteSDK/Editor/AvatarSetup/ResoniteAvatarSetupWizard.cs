@@ -121,7 +121,6 @@ namespace ResoniteSDK.Editor {
             {
                 Undo.RecordObject(viewpointTransform, "Move Viewpoint");
                 viewpointTransform.position = draggedPosition;
-                _viewpointOffset = viewpointTransform.localPosition;
                 Repaint();
             }
 
@@ -290,7 +289,6 @@ namespace ResoniteSDK.Editor {
                 {
                     Undo.RecordObject(avatarDescriptor.ViewpointReference, "Set Viewpoint Position");
                     avatarDescriptor.ViewpointReference.localPosition = editedLocalPosition;
-                    _viewpointOffset = editedLocalPosition;
                 }
 
                 using (new EditorGUI.DisabledScope(true))
@@ -533,6 +531,9 @@ namespace ResoniteSDK.Editor {
             {
                 Undo.RecordObject(avatarDescriptor.ViewpointReference, "Apply Viewpoint Offset");
                 avatarDescriptor.ViewpointReference.localPosition += _viewpointOffset;
+
+                // The offset is applied once, a later setup must not add it again
+                _viewpointOffset = Vector3.zero;
             }
 
             EditorUtility.SetDirty(setupTracker);
