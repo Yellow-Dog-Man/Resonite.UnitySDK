@@ -286,6 +286,9 @@ namespace ResoniteSDK.Editor {
             }
             else
             {
+                // Realtime mode sends through the link, so it must end before the link is dropped
+                StopRealtimeIfActive();
+
                 var __linkInterface = _linkInterface;
                 _linkInterface = null;
 
@@ -314,8 +317,20 @@ namespace ResoniteSDK.Editor {
                     DestroyImmediate(component);
         }
 
+        void StopRealtimeIfActive()
+        {
+            if (_converter != null && _converter.IsRealtimeModeActive)
+                _converter.StopRealtimeMode();
+        }
+
+        // A closed window must not leave a converter subscribed to Unity's change events
+        void OnDisable() => StopRealtimeIfActive();
+
         void ResetConversionState()
         {
+            // The old converter stays subscribed to Unity's change events unless realtime mode is stopped
+            StopRealtimeIfActive();
+
             _converter = null;
             EnsureConverter();
         }
