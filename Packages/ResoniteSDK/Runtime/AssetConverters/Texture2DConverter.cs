@@ -129,15 +129,23 @@ namespace ResoniteSDK {
                 }
             }
 
-            if (!texture.isReadable)
+            if (texture.isReadable)
+                return ConvertPixels(texture);
+
+            var readableCopy = CopyToReadable(texture);
+
+            try
             {
-                var readableTexture = new UnityEngine.Texture2D(texture.width, texture.height, texture.format, false);
-
-                Graphics.CopyTexture(texture, 0, 0, readableTexture, 0, 0);
-
-                texture = readableTexture;
+                return ConvertPixels(readableCopy);
             }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(readableCopy);
+            }
+        }
 
+        static ResoniteLink.Message ConvertPixels(UnityEngine.Texture2D texture)
+        {
             // It is not supported directly, so we have to extract the raw data and send it over
             if (texture.format.IsHDR())
             {
@@ -187,6 +195,38 @@ namespace ResoniteSDK {
 
                 return import;
             }
+        }
+
+        static UnityEngine.Texture2D CopyToReadable(UnityEngine.Texture2D texture)
+        {
+            // CopyTexture corrupts crunch compressed textures, so those are drawn into a render texture
+            if (texture.format.IsCrunchCompressed())
+            {
+                var readWrite = texture.isDataSRGB ? UnityEngine.RenderTextureReadWrite.sRGB : UnityEngine.RenderTextureReadWrite.Linear;
+                var renderTexture = UnityEngine.RenderTexture.GetTemporary(texture.width, texture.height, 0, UnityEngine.RenderTextureFormat.ARGB32, readWrite);
+                var previous = UnityEngine.RenderTexture.active;
+
+                try
+                {
+                    Graphics.Blit(texture, renderTexture);
+                    UnityEngine.RenderTexture.active = renderTexture;
+
+                    var copy = new UnityEngine.Texture2D(texture.width, texture.height, TextureFormat.RGBA32, false, !texture.isDataSRGB);
+                    copy.ReadPixels(new UnityEngine.Rect(0, 0, texture.width, texture.height), 0, 0);
+                    return copy;
+                }
+                finally
+                {
+                    UnityEngine.RenderTexture.active = previous;
+                    UnityEngine.RenderTexture.ReleaseTemporary(renderTexture);
+                }
+            }
+
+            var readableTexture = new UnityEngine.Texture2D(texture.width, texture.height, texture.format, false);
+
+            Graphics.CopyTexture(texture, 0, 0, readableTexture, 0, 0);
+
+            return readableTexture;
         }
     }
 }
