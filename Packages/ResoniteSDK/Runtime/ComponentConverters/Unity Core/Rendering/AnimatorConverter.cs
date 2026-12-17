@@ -27,6 +27,21 @@ namespace ResoniteSDK {
                     rig.Bones.GetOrAdd(engine).Data = bone.GetSlot();
             }
 
+            void TrySetThumb(BodyNode[] engineNodes, params HumanBodyBones[] unityBones)
+            {
+                // The thumb bones that exist fill Resonite's three nodes in order from the hand
+                int next = 0;
+
+                foreach (var unity in unityBones)
+                {
+                    if (animator.GetBoneTransform(unity) != null)
+                        TrySetBone(engineNodes[next++], unity);
+                }
+
+                for (; next < engineNodes.Length; next++)
+                    rig.Bones.Remove(engineNodes[next]);
+            }
+
             TrySetBone(BodyNode.Hips, HumanBodyBones.Hips);
             TrySetBone(BodyNode.Spine, HumanBodyBones.Spine);
             TrySetBone(BodyNode.Chest, HumanBodyBones.Chest);
@@ -59,11 +74,8 @@ namespace ResoniteSDK {
             TrySetBone(BodyNode.RightFoot, HumanBodyBones.RightFoot);
             TrySetBone(BodyNode.RightToes, HumanBodyBones.RightToes);
 
-            // TODO!!! We don't have Intermediate thumb body node, because this bone doesn't really exist
-            // Should we handle it somehow? Do fallback or something?
-
-            TrySetBone(BodyNode.LeftThumb_Proximal, HumanBodyBones.LeftThumbProximal);
-            TrySetBone(BodyNode.LeftThumb_Distal, HumanBodyBones.LeftThumbDistal);
+            TrySetThumb(new[] { BodyNode.LeftThumb_Metacarpal, BodyNode.LeftThumb_Proximal, BodyNode.LeftThumb_Distal },
+                HumanBodyBones.LeftThumbProximal, HumanBodyBones.LeftThumbIntermediate, HumanBodyBones.LeftThumbDistal);
 
             TrySetBone(BodyNode.LeftIndexFinger_Proximal, HumanBodyBones.LeftIndexProximal);
             TrySetBone(BodyNode.LeftIndexFinger_Intermediate, HumanBodyBones.LeftIndexIntermediate);
@@ -82,8 +94,8 @@ namespace ResoniteSDK {
             TrySetBone(BodyNode.LeftPinky_Distal, HumanBodyBones.LeftLittleDistal);
 
             // Right
-            TrySetBone(BodyNode.RightThumb_Proximal, HumanBodyBones.RightThumbProximal);
-            TrySetBone(BodyNode.RightThumb_Distal, HumanBodyBones.RightThumbDistal);
+            TrySetThumb(new[] { BodyNode.RightThumb_Metacarpal, BodyNode.RightThumb_Proximal, BodyNode.RightThumb_Distal },
+                HumanBodyBones.RightThumbProximal, HumanBodyBones.RightThumbIntermediate, HumanBodyBones.RightThumbDistal);
 
             TrySetBone(BodyNode.RightIndexFinger_Proximal, HumanBodyBones.RightIndexProximal);
             TrySetBone(BodyNode.RightIndexFinger_Intermediate, HumanBodyBones.RightIndexIntermediate);
