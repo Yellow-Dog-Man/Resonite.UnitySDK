@@ -157,6 +157,9 @@ If you want to contribute features, fixes or other changes that require some cha
 
 In the additional context, include information that it's for particular Unity SDK contribution - ideally link an issue on this repo as well for context.
 
+### Generative AI contribution policy
+Any contributions to this and other `Yellow-Dog-Man` public repositories must follow our code contribution policy. Please read the policy here before contributing: https://policies.resonite.com/CodeContributorAI_Policy
+
 ## When to fork instead
 If you need to make changes to the SDK that would negatively affect general conversion, you should create a customized fork instead. This is for cases where you need to make some structural changes to help certain types of projects and content better, but that would break compatibility with other type of content.
 
