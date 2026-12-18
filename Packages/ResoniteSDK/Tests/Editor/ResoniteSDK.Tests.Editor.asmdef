@@ -1,0 +1,35 @@
+{
+    "name": "ResoniteSDK.Tests.Editor",
+    "rootNamespace": "ResoniteSDK.Tests",
+    "references": [
+        "GUID:7654d8db8ad6b12d780cb686e9503398",
+        "GUID:1b24734cddf00dac295b74b41258fad3",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll",
+        "Resonite.UnitySDK.Bindings.dll",
+        "Resonite.UnitySDK.Core.dll",
+        "ResoniteLink.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS",
+        "RESONITE_SDK_HAS_TEST_FRAMEWORK"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.test-framework",
+            "expression": "1.1.0",
+            "define": "RESONITE_SDK_HAS_TEST_FRAMEWORK"
+        }
+    ],
+    "noEngineReferences": false
+}
