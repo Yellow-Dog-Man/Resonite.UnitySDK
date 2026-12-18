@@ -46,6 +46,8 @@ namespace ResoniteSDK.Editor {
 
         Dictionary<UnityEngine.Component, List<Action>> _deferedActions = new Dictionary<UnityEngine.Component, List<Action>>();
 
+        // Ids sent by an earlier converter stay in Resonite, a new converter must not reuse them
+        readonly string _converterId = Guid.NewGuid().ToString("N").Substring(0, 8);
         int _idPool;
         int _messageIndex;
 
@@ -54,7 +56,7 @@ namespace ResoniteSDK.Editor {
             if (o is FrooxEngine.Slot)
                 throw new ArgumentException($"Cannot allocate ID for a Slot object! This needs to be handled through transforms");
 
-            return $"Unity_{UniqueSessionId}_{o?.GetType().Name}_{_idPool++:X}";
+            return $"Unity_{UniqueSessionId}_{_converterId}_{o?.GetType().Name}_{_idPool++:X}";
         }
 
         public string GetId(IWorldElement o)
