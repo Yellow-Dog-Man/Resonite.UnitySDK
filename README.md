@@ -4,9 +4,9 @@ Resonite SDK for the Unity Editor. This will allow sending content from Unity Ed
 > # Beta warning
 > The Resonite SDK for Unity Editor is currently in beta state! This means it's not 100 % ready for full use - if you're looking to just convert your content hassle-free, please give it a little bit more time.
 > 
-> However if you want to start playing with it and don't mind messing with the jank, you're now free to do so!
+> However if you want to start playing with it and don't mind messing with the jank, you're now free to do so! We need your feedback!
 >
-> We'd also love your help if you want to help us to polish it, whether it's by reporting issues or contributing improvements.
+> **We'd also love your help if you want to help us to polish it, whether it's by reporting issues or contributing improvements.**
 >
 > We are now accepting issues & PR's to help improve it!
 > 
@@ -45,13 +45,16 @@ You can:
 Video tutorial: https://www.youtube.com/watch?v=NuCjTnjosM0
 
 ### Installing the SDK
-1) Open Unity Editor with your project 
-2) Open Package Manager tab (Window -> Package Manager)
-3) Click the + button to add new Package
-4) Select Add package from git URL...
-5) Copy & paste this: `https://github.com/Yellow-Dog-Man/Resonite.UnitySDK.git?path=/Packages/ResoniteSDK#upm` and click Add
+1) Make sure Git is installed on your system: https://git-scm.com/
+2) Open Unity Editor with your project 
+3) Open Package Manager tab (Window -> Package Manager)
+4) Click the + button to add new Package
+5) Select Add package from git URL...
+6) Copy & paste this: `https://github.com/Yellow-Dog-Man/Resonite.UnitySDK.git?path=/Packages/ResoniteSDK#upm` and click Add
 
 You're done! The SDK should be installed in your project. You can also update it to latest version in the Package Manager
+
+If you need more information, you can learn how to install packages from a Git URL in Unity's documentation here: https://docs.unity3d.com/2022.3/Documentation/Manual/upm-ui-giturl.html
 
 ### Using the SDK
 1) Go to Resonite SDK in Unity Editor -> Open Resonite SDK Manager to open Resonite SDK window
@@ -153,6 +156,9 @@ If you're not sure what to contribute, check the "help wanted" issues: https://g
 If you want to contribute features, fixes or other changes that require some changes to be done in Resonite itself (e.g. adding support for new asset type, exposing certain sync methods), please make an issue at: https://github.com/Yellow-Dog-Man/Resonite-Issues/issues
 
 In the additional context, include information that it's for particular Unity SDK contribution - ideally link an issue on this repo as well for context.
+
+### Generative AI contribution policy
+Any contributions to this and other `Yellow-Dog-Man` public repositories must follow our code contribution policy. Please read the policy here before contributing: https://policies.resonite.com/CodeContributorAI_Policy
 
 ## When to fork instead
 If you need to make changes to the SDK that would negatively affect general conversion, you should create a customized fork instead. This is for cases where you need to make some structural changes to help certain types of projects and content better, but that would break compatibility with other type of content.
