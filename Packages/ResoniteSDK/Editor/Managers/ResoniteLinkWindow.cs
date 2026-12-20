@@ -56,6 +56,9 @@ namespace ResoniteSDK.Editor {
 
         public string UniqueSessionId => _uniqueSessionId;
 
+        // Ids sent by an earlier conversion stay in Resonite, so every conversion needs its own
+        public string ConversionSessionId => _conversionSessionId ??= NewConversionSessionId();
+
         public LinkInterface Link => _linkInterface;
 
         LinkSessionListener _listener;
@@ -71,6 +74,7 @@ namespace ResoniteSDK.Editor {
         string _resoniteVersion;
         string _resoniteLinkVersion;
         string _uniqueSessionId;
+        string _conversionSessionId;
 
         string _lastUniqueSessionId;
         int _lastPort;
@@ -326,12 +330,15 @@ namespace ResoniteSDK.Editor {
         // A closed window must not leave a converter subscribed to Unity's change events
         void OnDisable() => StopRealtimeIfActive();
 
+        string NewConversionSessionId() => $"{_uniqueSessionId}-{Guid.NewGuid().ToString("N").Substring(0, 8)}";
+
         void ResetConversionState()
         {
             // The old converter stays subscribed to Unity's change events unless realtime mode is stopped
             StopRealtimeIfActive();
 
             _converter = null;
+            _conversionSessionId = NewConversionSessionId();
             EnsureConverter();
         }
 
