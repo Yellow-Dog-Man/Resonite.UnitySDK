@@ -32,6 +32,10 @@ namespace ResoniteSDK {
             if (material.shader == null)
                 return null;
 
+            // Do not convert unlit shaders as standard
+            if (material.shader.IsShaderUnlit())
+                return null;
+
             return PropertyBasedCompatibilityEvaluator.ComputeCompatibility(material,
                 SupportedProperties.Concat(BaseSupportedProperties));
         }
