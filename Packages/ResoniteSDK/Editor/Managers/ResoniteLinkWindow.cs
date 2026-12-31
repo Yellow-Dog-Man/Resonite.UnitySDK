@@ -54,6 +54,17 @@ namespace ResoniteSDK.Editor {
         [SerializeField]
         public bool LogMessageJSON;
 
+        public enum WhenDeletedInResonite
+        {
+            Ignore,
+            Resend,
+            DeleteInUnity,
+        }
+
+        [SerializeField]
+        WhenDeletedInResonite _whenDeletedInResonite;
+        public WhenDeletedInResonite WhenSentObjectDeletedInResonite => _whenDeletedInResonite;
+
         public string UniqueSessionId => _uniqueSessionId;
 
         public LinkInterface Link => _linkInterface;
@@ -166,6 +177,8 @@ namespace ResoniteSDK.Editor {
 
             GUI.enabled = true;
 
+            DrawWhenDeletedInResonite();
+
             GUILayout.Space(32);
             GUILayout.Label("DEBUGGING:");
 
@@ -185,6 +198,18 @@ namespace ResoniteSDK.Editor {
         void SessionClosed(ResoniteLinkSession obj) => EditorApplication.QueuePlayerLoopUpdate();
         void SessionUpdated(ResoniteLinkSession obj) => EditorApplication.QueuePlayerLoopUpdate();
         void SessionDiscovered(ResoniteLinkSession obj) => EditorApplication.QueuePlayerLoopUpdate();
+
+        void DrawWhenDeletedInResonite()
+        {
+            // Delete in Unity stays hidden unless it is already selected
+            var labels = new List<string> { "Ignore it", "Send it again" };
+            if (_whenDeletedInResonite == WhenDeletedInResonite.DeleteInUnity)
+                labels.Add("Delete it in Unity");
+
+            GUILayout.Label("If a sent object is deleted in Resonite");
+            _whenDeletedInResonite = (WhenDeletedInResonite)EditorGUILayout.Popup(
+                (int)_whenDeletedInResonite, labels.ToArray());
+        }
 
         void EnsureConverter()
         {

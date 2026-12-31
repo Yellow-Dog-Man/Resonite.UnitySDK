@@ -12,8 +12,9 @@ namespace ResoniteSDK {
 
         public bool IsValid => Biped != null && ViewpointReference != null && LeftHandReference != null && RightHandReference != null;
 
+        // The conversion that created the avatar, a new conversion must create it again
         [NonSerialized]
-        public bool AvatarConverted;
+        IConversionContext _avatarCreatedBy;
 
         [Header("Required References")]
         public Animator Biped;
@@ -580,7 +581,7 @@ namespace ResoniteSDK {
                 return;
 
         // We've already converted the avatar
-            if (AvatarConverted)
+            if (_avatarCreatedBy == context)
                 return;
 
             var wrapper = Biped.gameObject.GetResoniteComponent<FrooxEngine.BipedRig>();
@@ -613,7 +614,7 @@ namespace ResoniteSDK {
 
             }).Wait();
 
-            AvatarConverted = true;
+            _avatarCreatedBy = context;
         }
 
         void OnDrawGizmos()
