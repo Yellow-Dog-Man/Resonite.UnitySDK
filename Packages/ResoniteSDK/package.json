@@ -1,6 +1,6 @@
 {
   "name": "com.resonite.sdk",
-  "version": "1.2.4",
+  "version": "1.2.5",
   "displayName": "Resonite SDK",
   "description": "Unity SDK for Resonite social VR sandbox, allowing real-time building through the Unity Editor",
   "unity": "2022.3",
