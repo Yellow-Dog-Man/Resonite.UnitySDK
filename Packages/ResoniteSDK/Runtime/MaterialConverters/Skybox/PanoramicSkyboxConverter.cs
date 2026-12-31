@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace ResoniteSDK {
-    [MaterialConverter(false, "Skybox/Panoramic")]
+    [MaterialConverter(false, "Skybox/Panoramic", "Skybox/Cubemap")]
     public class PanoramicSkyboxConverter : ResoniteMaterialConverter
     {
         public ResRef<FrooxEngine.Projection360Material> Sky;
@@ -15,7 +15,14 @@ namespace ResoniteSDK {
 
             var data = Sky.Binding;
 
-            switch(material.mainTexture)
+            Texture texture;
+
+            if (material.shader.name == "Skybox/Cubemap")
+                texture = material.GetTexture("_Tex");
+            else
+                texture = material.mainTexture;
+
+            switch (texture)
             {
                 case UnityEngine.Cubemap cubemap:
                     data.Cubemap = context.GetCubemap(cubemap);
@@ -23,7 +30,7 @@ namespace ResoniteSDK {
                     break;
 
                 default:
-                    data.Texture = context.GetITexture2D(material.mainTexture);
+                    data.Texture = context.GetITexture2D(texture);
                     data.Cubemap = null;
                     break;
             }

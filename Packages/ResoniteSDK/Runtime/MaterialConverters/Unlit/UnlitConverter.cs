@@ -99,6 +99,10 @@ namespace ResoniteSDK {
             if (material.shader == null)
                 return null;
 
+            // If it's not unlit, don't use this for conversion - we'll prefer light shaders
+            if (!material.shader.IsShaderUnlit())
+                return null;
+
             return PropertyBasedCompatibilityEvaluator.ComputeCompatibility(material, SupportedProperties);
         }
     }
