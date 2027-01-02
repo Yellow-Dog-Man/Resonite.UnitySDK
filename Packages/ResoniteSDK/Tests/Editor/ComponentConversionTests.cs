@@ -84,6 +84,22 @@ namespace ResoniteSDK.Tests
         }
 
         [Test]
+        public void MutedAudioSourceIsSilentUntilUnmuted()
+        {
+            var unity = _gameObject.AddComponent<AudioSource>();
+            unity.volume = 0.75f;
+            unity.mute = true;
+            var resonite = new FrooxEngine.AudioOutput();
+
+            resonite.SetFrom(unity);
+            Assert.AreEqual(0f, resonite.Volume);
+
+            unity.mute = false;
+            resonite.SetFrom(unity);
+            Assert.AreEqual(0.75f, resonite.Volume);
+        }
+
+        [Test]
         public void CustomRolloffFallsBackToLogarithmicWithAWarning()
         {
             var unity = _gameObject.AddComponent<AudioSource>();
