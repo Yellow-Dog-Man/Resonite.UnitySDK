@@ -682,22 +682,38 @@ namespace ResoniteSDK.Editor {
                 {
                     case ObjectChangeKind.ChangeGameObjectOrComponentProperties:
                         stream.GetChangeGameObjectOrComponentPropertiesEvent(i, out var changeObject);
+#if UNITY_6000_4_OR_NEWER
+                        ObjectChanged(EditorUtility.EntityIdToObject(changeObject.entityId));
+#else
                         ObjectChanged(EditorUtility.InstanceIDToObject(changeObject.instanceId));
+#endif
                         break;
 
                     case ObjectChangeKind.CreateGameObjectHierarchy:
                         stream.GetCreateGameObjectHierarchyEvent(i, out var createObject);
+#if UNITY_6000_4_OR_NEWER
+                        ObjectChanged(EditorUtility.EntityIdToObject(createObject.entityId), true, recursive: true);
+#else
                         ObjectChanged(EditorUtility.InstanceIDToObject(createObject.instanceId), true, recursive: true);
+#endif
                         break;
 
                     case ObjectChangeKind.ChangeGameObjectStructure:
                         stream.GetChangeGameObjectStructureEvent(i, out var changeStructure);
+#if UNITY_6000_4_OR_NEWER
+                        ObjectChanged(EditorUtility.EntityIdToObject(changeStructure.entityId), true);
+#else
                         ObjectChanged(EditorUtility.InstanceIDToObject(changeStructure.instanceId), true);
+#endif
                         break;
 
                     case ObjectChangeKind.ChangeGameObjectParent:
                         stream.GetChangeGameObjectParentEvent(i, out var changeParent);
+#if UNITY_6000_4_OR_NEWER
+                        ObjectChanged(EditorUtility.EntityIdToObject(changeParent.entityId));
+#else
                         ObjectChanged(EditorUtility.InstanceIDToObject(changeParent.instanceId));
+#endif
                         break;
 
                     case ObjectChangeKind.DestroyGameObjectHierarchy:
@@ -709,7 +725,11 @@ namespace ResoniteSDK.Editor {
 
                     case ObjectChangeKind.ChangeAssetObjectProperties:
                         stream.GetChangeAssetObjectPropertiesEvent(i, out var changeAsset);
+#if UNITY_6000_4_OR_NEWER
+                        var changedAsset = EditorUtility.EntityIdToObject(changeAsset.entityId);
+#else
                         var changedAsset = EditorUtility.InstanceIDToObject(changeAsset.instanceId);
+#endif
 
                         // Force an asset update for any assets that have been converted
                         // Ignore everything else - it's not an asset we transferred over yet, so we don't need to bother with it
