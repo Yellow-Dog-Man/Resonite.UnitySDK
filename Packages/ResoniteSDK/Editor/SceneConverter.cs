@@ -12,7 +12,7 @@ namespace ResoniteSDK.Editor {
     [Serializable]
     public class SceneConverter : IConversionContext
     {
-        public string UniqueSessionId => _window.UniqueSessionId;
+        public string UniqueSessionId => _window.ConversionSessionId;
         public LinkInterface Link => _window.Link;
 
         public bool IsCorrupted { get; private set; }
