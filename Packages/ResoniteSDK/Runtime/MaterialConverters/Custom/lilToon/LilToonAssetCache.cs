@@ -62,7 +62,12 @@ namespace ResoniteSDK {
                     return;
                 }
 
+#if UNITY_6000_4_OR_NEWER
+                var id = item.GetEntityId();
+                value.Append(ref id);
+#else
                 value.Append(item.GetInstanceID());
+#endif
                 value.Append((int)item.updateCount);
                 value.Append((int)item.wrapMode);
                 value.Append((int)item.wrapModeU);
