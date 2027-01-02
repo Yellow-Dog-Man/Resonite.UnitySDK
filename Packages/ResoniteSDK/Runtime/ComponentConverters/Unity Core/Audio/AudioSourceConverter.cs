@@ -9,7 +9,7 @@ namespace ResoniteSDK {
             // Set the basics
             resonite.SetFrom((UnityEngine.Behaviour)unity);
 
-            resonite.Volume = unity.volume;
+            resonite.Volume = unity.mute ? 0f : unity.volume;
             resonite.SpatialBlend = unity.spatialBlend;
             resonite.Spatialize = unity.spatialize;
 
